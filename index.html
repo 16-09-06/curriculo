@@ -201,6 +201,22 @@
       background: #f4f7ff;
       padding: 120px 0;
     }
+    .projects-subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 1.1rem;
+      margin: -1rem auto 2.5rem;
+      max-width: 600px;
+    }
+    .projects-subtitle a {
+      color: #764ba2;
+      font-weight: 600;
+      text-decoration: none;
+      transition: text-decoration 0.3s ease;
+    }
+    .projects-subtitle a:hover {
+      text-decoration: underline;
+    }
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -211,6 +227,8 @@
       border-radius: 15px;
       padding: 2rem;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
       transition: transform 0.4s ease, box-shadow 0.4s ease;
       overflow: hidden;
       position: relative;
@@ -256,6 +274,12 @@
       color: #666;
       margin-bottom: 1.5rem;
     }
+    .project-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: auto; /* Alinha os botões na parte inferior */
+    }
     .btn {
       padding: 0.75rem 1.5rem;
       border-radius: 25px;
@@ -272,6 +296,14 @@
     .btn-primary:hover, .btn-primary:focus {
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .btn-secondary {
+      background: #e9eaf2;
+      color: #5b5bff;
+    }
+    .btn-secondary:hover, .btn-secondary:focus {
+      background: #d8d9e6;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     }
 
     /* Modal */
@@ -513,9 +545,23 @@
           </div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-date">2024</div>
+          <div class="timeline-date">2025</div>
+          <div class="timeline-content">
+            <h3>IMERSÃO DEV AGENTES DE IA GOOGLE (Google) </h3>
+            <p>Especialização em Agentes de IA</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2025</div>
           <div class="timeline-content">
             <h3>Java: Criando a Sua Primeira Aplicação (Alura)</h3>
+            <p>Especialização em JAVA</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2025</div>
+          <div class="timeline-content">
+            <h3>Java:Aplicando a Oreientação a Objeto (Alura)</h3>
             <p>Especialização em JAVA</p>
           </div>
         </div>
@@ -568,6 +614,9 @@
   <section id="projects" class="section projects-section fade-in">
     <div class="container">
       <h2 class="section-title"> Alguns de meus Projetos</h2>
+      <p class="projects-subtitle">
+        Para ver mais projetos, acesse meu <a href="https://github.com/16-09-06" target="_blank" rel="noopener noreferrer">GitHub</a> ou meu <a href="https://www.linkedin.com/in/kayk-lima/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+      </p>
       <div class="projects-grid">
         <div class="project-card">
           <div class="project-image">
@@ -575,16 +624,21 @@
           </div>
           <h3 class="project-title">Luz violeta</h3>
           <p class="project-desc">Site feito para ajudar pessoas que sofrem algum tipo de abuso</p>
-          <button class="btn btn-primary open-modal-btn" data-project="1">Ver detalhes</button>
+          <div class="project-buttons">
+            <button class="btn btn-primary open-modal-btn" data-project="1">Ver detalhes</button>
+            <a href="https://16-09-06.github.io/Luz-Violeta/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Visitar Site</a>
+          </div>
         </div>
         <div class="project-card">
           <div class="project-image">
             <img src="https://i.postimg.cc/V6Sxg5VZ/Captura-de-tela-2025-09-07-130524.png" alt="Interface de um sistema web para empresas, mostrando um dashboard com gráficos e opções de cadastro e agendamento." />
           </div>
-          <h3 class="project-title">Sistema Website com Banco de Dados Integrado</h3>
-          <p class="project-desc">Sistemas para empresas com banco de dados integrado e tecnologias para facilitar a
-            administração da empresa.</p>
-          <button class="btn btn-primary open-modal-btn" data-project="2">Ver detalhes</button>
+          <h3 class="project-title">Clube Dolar</h3>
+          <p class="project-desc">Landing page para uma barbearia moderna, com foco em agendamento online e apresentação dos serviços e profissionais.</p>
+          <div class="project-buttons">
+            <button class="btn btn-primary open-modal-btn" data-project="2">Ver detalhes</button>
+            <a href="https://16-09-06.github.io/Club-Dolar/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Visitar Site</a>
+          </div>
         </div>
         <div class="project-card">
           <div class="project-image">
@@ -592,7 +646,10 @@
           </div>
           <h3 class="project-title">Portfólio Pessoal</h3>
           <p class="project-desc">Meu site pessoal com seções interativas, blog integrado e design responsivo.</p>
-          <button class="btn btn-primary open-modal-btn" data-project="3">Ver detalhes</button>
+          <div class="project-buttons">
+            <button class="btn btn-primary open-modal-btn" data-project="3">Ver detalhes</button>
+            <a href="#home" class="btn btn-secondary">Ver Site Atual</a>
+          </div>
         </div>
       </div>
     </div>
@@ -755,11 +812,11 @@
             <strong>Impacto:</strong> Criado para apoiar todas as pessoas em situação de violência, oferecendo segurança, acolhimento e suporte.
           `;
         } else if (project === '2') {
-          modalTitle.textContent = 'Sistema para empresas';
+          modalTitle.textContent = 'Clube Dolar';
           modalDesc.innerHTML = `
-            <strong>Descrição:</strong> Site para empresas, com funcionalidades de cadastro de clientes, agendamento de serviços e gerenciamento de profissionais.<br><br>
-            <strong>Tecnologias utilizadas:</strong> HTML, CSS, JavaScript e Firebase.<br><br>
-            <strong>Diferenciais:</strong> Integração com banco de dados em nuvem, garantindo eficiência e escalabilidade no gerenciamento dos serviços.
+            <strong>Descrição:</strong> Landing page desenvolvida para a barbearia "Clube Dolar". O site permite que os clientes vejam os serviços oferecidos, conheçam os barbeiros e realizem agendamentos de forma fácil e rápida.<br><br>
+            <strong>Tecnologias utilizadas:</strong> HTML5, CSS3, JavaScript.<br><br>
+            <strong>Diferenciais:</strong> Design moderno e responsivo, com sistema de agendamento integrado e galeria de cortes para inspirar os clientes.
           `;
         } else if (project === '3') {
           modalTitle.textContent = 'Portfólio Pessoal';
